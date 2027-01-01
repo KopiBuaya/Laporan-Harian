@@ -5,9 +5,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{--bg:#f3efe8;--paper:#fff;--ink:#1c2233;--band:#f7e9c6;--line:#3a3f4d;--pen:#1d3f99;--neg:#b3261e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14161c;--paper:#1f232d;--ink:#eceae4;--band:#3b3422;--line:#767d8f;--pen:#a9c1ff;--neg:#ff9a91;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#14161c;--paper:#1f232d;--ink:#eceae4;--band:#3b3422;--line:#767d8f;--pen:#a9c1ff;--neg:#ff9a91;color-scheme:dark}
+:root{--bg:#fbf3f5;--paper:#fff;--ink:#3d2230;--band:#fbe3ea;--line:#8a5a6b;--pen:#992c57;--neg:#b3261e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1b1317;--paper:#281c22;--ink:#f6e9ed;--band:#43262f;--line:#a87f8d;--pen:#ffb3ca;--neg:#ff9a91;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#1b1317;--paper:#281c22;--ink:#f6e9ed;--band:#43262f;--line:#a87f8d;--pen:#ffb3ca;--neg:#ff9a91;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Nunito,system-ui,sans-serif}
 main{max-width:620px;margin:0 auto;padding:16px 12px}
@@ -36,8 +36,17 @@ p{margin:8px 0}
 nav{display:flex;gap:6px;margin-bottom:16px;background:var(--paper);border-radius:999px;padding:5px}
 nav a{flex:1;text-align:center;padding:9px;border-radius:999px;color:inherit;text-decoration:none;font-weight:700}
 nav a[aria-current]{background:var(--ink);color:var(--paper)}
+
+:root{--accent:#b83b66;--onaccent:#fff}
+h1{background:linear-gradient(135deg,#b83b66,#d96a8e);color:#fff;letter-spacing:.04em;font-size:18px;line-height:1.6;padding:22px;box-shadow:0 8px 20px rgba(184,59,102,.25)}
+h2{color:var(--pen);margin-left:4px}
+table,label,nav{box-shadow:0 2px 12px rgba(140,50,85,.09)}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--pen)}
+nav button[aria-current],#save,#masuk{background:var(--accent);color:var(--onaccent)}
+#save{padding:15px;box-shadow:0 6px 16px rgba(184,59,102,.28)}
+.ex button,#add,#hist button{border:1.5px solid color-mix(in srgb,var(--accent) 35%,transparent);color:var(--pen)}
 </style><link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#f7e9c6">
+<meta name="theme-color" content="#b83b66">
 <link rel="apple-touch-icon" href="icon-192.png">
 </head><body><main>
 <h1>LAPORAN HARIAN<br>D’PAWIRO</h1>
@@ -169,12 +178,12 @@ function draw(rec){
   const c=document.createElement('canvas');c.width=W;c.height=280+L.length*52;
   const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,c.height);
   const box=(px,py,w,h,col)=>{const r=20;g.fillStyle=col;g.beginPath();g.moveTo(px+r,py);g.arcTo(px+w,py,px+w,py+h,r);g.arcTo(px+w,py+h,px,py+h,r);g.arcTo(px,py+h,px,py,r);g.arcTo(px,py,px+w,py,r);g.fill()};
-  const text=(t,px,py,a='left',b=false,max=600)=>{g.fillStyle='#1c2233';g.font=(b?'bold ':'')+'25px Nunito,Arial,sans-serif';g.textAlign=a;g.fillText(t,px,py,max)};
-  box(40,40,920,100,'#f7e9c6');text(rec?'REKAP BULANAN':'LAPORAN HARIAN',500,82,'center',true);text('D’PAWIRO',500,118,'center',true);
+  const text=(t,px,py,a='left',b=false,max=600)=>{g.fillStyle='#3d2230';g.font=(b?'bold ':'')+'25px Nunito,Arial,sans-serif';g.textAlign=a;g.fillText(t,px,py,max)};
+  box(40,40,920,100,'#fbe3ea');text(rec?'REKAP BULANAN':'LAPORAN HARIAN',500,82,'center',true);text('D’PAWIRO',500,118,'center',true);
   text(rec?'Bulan: '+blnName():'Hari/Tanggal: '+day($('tgl').value),60,190,'left',false,880);
   let y=220;
   L.forEach(r=>{
-    if(r){if(r[2])box(40,y+3,920,48,'#f7e9c6');else{g.fillStyle='#e8e6e1';g.fillRect(60,y+51,880,1)}
+    if(r){if(r[2])box(40,y+3,920,48,'#fbe3ea');else{g.fillStyle='#f0e1e6';g.fillRect(60,y+51,880,1)}
       text(r[0],60,y+36,'left',!!r[2],636);text(r[1],940,y+36,'right',!!r[2],230)}
     y+=52;
   });
